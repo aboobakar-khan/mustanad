@@ -1,0 +1,31 @@
+# --- secrets: never commit ---
+rag.env
+*.env
+gkey
+gkey2
+bot_token
+*.token
+.vault/
+
+# --- index data: hundreds of MB, changes with every book ---
+*.npy
+*.npz
+*.jsonl
+store.jsonl
+meta.json
+cats.json
+cats.npy
+vectors*.npy
+vectors_f16.npy
+
+# --- the model and the books themselves ---
+model/
+*.epub
+*.onnx
+
+# --- logs, scratch, tooling ---
+*.log
+__pycache__/
+node_modules/
+.vercel/
+.DS_Store

@@ -1,0 +1,51 @@
+{
+  "functions": {
+    "api/ask.js": {
+      "maxDuration": 60
+    },
+    "api/ask-stream.js": {
+      "maxDuration": 60
+    },
+    "api/meta.js": {
+      "maxDuration": 20
+    },
+    "api/ask_async.js": {
+      "maxDuration": 20
+    },
+    "api/job.js": {
+      "maxDuration": 20
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=()"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=120, stale-while-revalidate=600"
+        }
+      ]
+    }
+  ]
+}

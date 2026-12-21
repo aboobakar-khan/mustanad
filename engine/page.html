@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the library</title>
+<style>
+:root{--ink:#251f21;--ink2:#585254;--line:#eae9ea;--teal:#73a89a;--sand:#f4efec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:"KMR Melange Grotesk","Segoe UI",Tahoma,sans-serif;line-height:1.7}
+.wrap{max-width:800px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:27px;margin:0 0 6px;font-weight:600}
+.sub{color:var(--ink2);font-size:14.5px;margin-bottom:20px}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.04);margin-bottom:16px}
+textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px;resize:vertical;color:var(--ink)}
+.row{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}
+button{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:11px 24px;font:inherit;font-size:16px;cursor:pointer}
+button:disabled{opacity:.65;cursor:default}
+.timer{color:var(--ink2);font-size:14px;font-variant-numeric:tabular-nums}
+select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:15px;background:#fff;color:var(--ink);max-width:100%}
+label{font-size:13.5px;color:var(--ink2)}
+h2{font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink2);margin:0 0 10px;font-weight:600}
+.answer{white-space:pre-wrap;font-size:16.5px;line-height:1.75}
+.meta{color:var(--ink2);font-size:13px;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--ink)}
+.psg{margin:12px 0;padding:13px;background:#fbfaf9;border-radius:10px}
+.cite{font-weight:600;font-size:13.5px;color:var(--ink);margin-bottom:6px}
+.score{color:var(--ink2);font-size:12px;font-weight:400}
+.psg p{margin:0;font-size:15.5px;color:#3b3537;direction:rtl;text-align:right;line-height:1.95}
+.err{color:#ed313e;font-size:15px}
+.hint{color:var(--ink2);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ask the library</h1>
+  <div class="sub" id="sub">Loading the shelf list…</div>
+  <div class="card">
+    <textarea id="q" placeholder="Type your question in English, Arabic or Urdu…"></textarea>
+    <div class="row">
+      <button id="go">Ask</button>
+      <label for="cat">Shelf</label>
+      <select id="cat"><option value="">All shelves</option></select>
+      <span class="timer" id="timer"></span>
+    </div>
+  </div>
+  <div class="card" id="out" style="display:none">
+    <h2>Answer</h2>
+    <div class="answer" id="ans"></div>
+    <div class="meta" id="meta"></div>
+    <details id="det"><summary id="sum">Retrieved passages</summary><div id="hits"></div></details>
+  </div>
+</div>
+<script>
+const K = new URLSearchParams(location.search).get('k') || '';
+const q=document.getElementById('q'), go=document.getElementById('go'), timer=document.getElementById('timer');
+const out=document.getElementById('out'), ans=document.getElementById('ans'), meta=document.getElementById('meta'), hits=document.getElementById('hits');
+const cat=document.getElementById('cat'), sub=document.getElementById('sub');
+let tick=null;
+function md(t){
+  const esc=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return esc.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/^#{1,6}\s*(.+)$/gm,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g,'$1<em>$2</em>');
+}
+fetch('/categories?k='+encodeURIComponent(K)).then(r=>r.json()).then(d=>{
+  const entries=Object.entries(d).sort((a,b)=>b[1]-a[1]);
+  entries.forEach(([name,n])=>{ const o=document.createElement('option'); o.value=name; o.textContent=name+' ('+n+' passages)'; cat.appendChild(o); });
+  const books=entries.length;
+  sub.textContent=books+' shelves loaded. Every answer is quoted from the books, with volume and page.';
+}).catch(()=>{ sub.textContent='Shelf list unavailable.'; });
+async function ask(){
+  const text=q.value.trim(); if(!text) return;
+  go.disabled=true; go.textContent='Searching…';
+  out.style.display='block';
+  ans.innerHTML='<span class="hint">Working: searching the shelf, then writing the answer.</span>';
+  meta.textContent=''; hits.innerHTML=''; document.getElementById('det').open=false;
+  const t0=Date.now(); timer.textContent='0 s';
+  tick=setInterval(()=>{timer.textContent=Math.round((Date.now()-t0)/1000)+' s';},500);
+  try{
+    const body={q:text}; if(cat.value) body.categories=[cat.value];
+    // Start the job and poll it: the browser never holds a request open for the
+    // whole pipeline, so no front-end or proxy timeout can cut a good answer off.
+    const start=await fetch('/ask_async?k='+encodeURIComponent(K),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const sj=await start.json();
+    if(!sj.job) throw new Error(sj.error||'could not start');
+    let d=null, seen=0, guard=0;
+    while(!d){
+      await new Promise(r=>setTimeout(r,1000));
+      const jr=await fetch('/job/'+sj.job+'?since='+seen+'&k='+encodeURIComponent(K));
+      const j=await jr.json();
+      seen=j.next||seen;
+      (j.events||[]).forEach(e=>{
+        const dd=e.data||{};
+        if(e.event==='stage'&&dd.label&&dd.state==='start'){ ans.innerHTML='<span class="hint">'+dd.label+'…</span>'; }
+      });
+      if(j.state==='done'){ d=j.result||{answer:null,answer_error:j.error||'no result',hits:[]}; }
+      if(++guard>180){ throw new Error('timeout'); }
+    }
+    const secs=((Date.now()-t0)/1000).toFixed(1);
+    if(d.answer){ ans.innerHTML=md(d.answer); }
+    else { ans.innerHTML='<span class="err">'+(d.answer_error?('The answering model is unavailable: '+d.answer_error):'No answer was written. The retrieved passages are below.')+'</span>'; }
+    const sq=d.translated?(' · searched as: '+d.search_query):'';
+    meta.textContent='Answered in '+secs+' s · '+d.hits.length+' passages · scope: '+((d.categories&&d.categories.length)?d.categories.join(', '):'all shelves')+sq;
+    document.getElementById('sum').textContent='Retrieved passages ('+d.hits.length+')';
+    d.hits.forEach((h,i)=>{
+      const el=document.createElement('div'); el.className='psg';
+      const c=document.createElement('div'); c.className='cite';
+      c.innerHTML='['+(i+1)+'] '+(h.school||h.category)+' — '+h.title+' — '+h.author+' — ج'+h.vol_start+'/ص'+h.page_start+(h.page_end!==h.page_start?('–'+h.page_end):'')+' — '+(h.section||'')+' <span class="score">(score '+h.score+')</span>';
+      const p=document.createElement('p'); p.textContent=h.text.slice(0,700)+(h.text.length>700?'…':'');
+      el.appendChild(c); el.appendChild(p); hits.appendChild(el);
+    });
+  }catch(e){ ans.innerHTML='<span class="err">Could not reach the service.</span>'; }
+  clearInterval(tick); timer.textContent='done in '+Math.round((Date.now()-t0)/1000)+' s';
+  go.disabled=false; go.textContent='Ask';
+}
+go.addEventListener('click',ask);
+q.addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)) ask(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ask the library — fiqh, hadith and tafsir, answered with the page cited</title>
+<meta name="description" content="Ask a question in English, Arabic or Urdu. Answers are taken only from the books on this shelf, with volume and page cited so you can check them.">
+<meta name="theme-color" content="#f7f3ec">
+<meta property="og:title" content="Ask the library">
+<meta property="og:description" content="56 books of fiqh, hadith and tafsir. Every answer quotes the page it came from.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://library.theabubakar.com/">
+<meta property="og:image" content="https://library.theabubakar.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6b57'/%3E%3Cpath d='M9 8h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H9z' fill='%23f7f3ec'/%3E%3Cpath d='M23 8h-6a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h6z' fill='%23e8dcc8'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f7f3ec; --card:#fffdf9; --ink:#211d1a; --ink2:#6a6158; --ink3:#8d8378;
+  --line:#e5dccd; --line2:#efe8dc; --green:#2f6b57; --green-d:#24523f; --gold:#b08d57;
+  --warn:#8a4b2f; --radius:16px;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --ar:"Noto Naskh Arabic","Traditional Arabic","Geeza Pro","Segoe UI",Tahoma,serif;
+  --ur:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic","Geeza Pro",Tahoma,serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;
+  background-image:radial-gradient(1200px 400px at 50% -220px,#fffdf8,transparent);}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 64px}
+a{color:var(--green)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 12px}
+.brand{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+.mark{width:22px;height:22px;flex:0 0 22px}
+header a.home{font-size:12.5px;color:var(--ink3);text-decoration:none;letter-spacing:.02em}
+header a.home:hover{color:var(--green)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line) 12%,var(--gold) 50%,var(--line) 88%,transparent);opacity:.7}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,8vw,40px);line-height:1.1;letter-spacing:-.01em;margin:26px 0 8px}
+h1 .ar{font-family:var(--ar);font-size:.62em;color:var(--gold);font-weight:400;display:block;letter-spacing:0;margin-bottom:6px}
+.lede{color:var(--ink2);font-size:15.5px;margin:0 0 6px;max-width:34em}
+.stats{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:14px 0 22px}
+.stats b{color:var(--ink2);font-weight:600}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 1px 2px rgba(58,42,20,.04),0 8px 24px -18px rgba(58,42,20,.25)}
+.composer{padding:16px}
+textarea{width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;
+  line-height:1.6;min-height:92px;resize:vertical;padding:2px 2px 8px;outline:none}
+textarea::placeholder{color:var(--ink3)}
+textarea.rtl{font-family:var(--ar);font-size:18px;line-height:1.95}
+textarea.rtl.ur{font-family:var(--ur);font-size:17px;line-height:2.1}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line2);padding-top:12px}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--ink2);font:inherit;font-size:12.5px;padding:6px 11px;
+  border-radius:999px;cursor:pointer;line-height:1.2}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(58,42,20,.12);font-weight:600}
+.seg button.ar{font-family:var(--ar);font-size:14px;padding:4px 12px}
+.seg button.ur{font-family:var(--ur);font-size:13px;padding:3px 12px 6px}
+.ask{margin-left:auto;background:var(--green);color:#fff;border:0;border-radius:11px;
+  font:inherit;font-size:16px;font-weight:600;padding:12px 26px;cursor:pointer;
+  box-shadow:0 1px 0 rgba(0,0,0,.06);min-width:112px}
+.ask:hover{background:var(--green-d)}
+.ask:disabled{opacity:.6;cursor:default}
+.ask:focus-visible,textarea:focus-visible,.seg button:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.adv{margin-top:10px}
+.adv summary{cursor:pointer;font-size:13px;color:var(--ink2);list-style:none;display:inline-flex;align-items:center;gap:6px}
+.adv summary::-webkit-details-marker{display:none}
+.adv summary:before{content:"▾";font-size:10px;color:var(--ink3);transition:transform .15s}
+.adv[open] summary:before{transform:rotate(0)}
+.adv:not([open]) summary:before{transform:rotate(-90deg)}
+select{margin-top:8px;width:100%;max-width:340px;border:1px solid var(--line);border-radius:10px;
+  background:var(--card);color:var(--ink);font:inherit;font-size:15px;padding:9px 11px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.chips button{border:1px dashed var(--line);background:transparent;color:var(--ink2);font:inherit;
+  font-size:13px;padding:7px 12px;border-radius:999px;cursor:pointer;max-width:100%;text-align:left}
+.chips button:hover{border-color:var(--green);color:var(--green)}
+.chips button.ar{font-family:var(--ar);font-size:15px;line-height:1.6}
+.chips button.ur{font-family:var(--ur);font-size:13px;line-height:2}
+.note{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink2);
+  margin:16px 0 0;padding:12px 14px;background:#fbf7ef;border:1px solid var(--line2);border-radius:12px;line-height:1.55}
+.note svg{flex:0 0 15px;margin-top:2px;color:var(--gold)}
+
+.answer{margin-top:22px;padding:18px 16px 16px}
+.answer[hidden]{display:none}
+.qline{font-size:13px;color:var(--ink3);letter-spacing:.02em;margin:0 0 3px}
+.qtext{font-family:var(--serif);font-size:19px;line-height:1.45;margin:0 0 14px;word-break:break-word}
+.qtext.rtl{font-family:var(--ar);text-align:right;direction:rtl}
+.qtext.rtl.ur{font-family:var(--ur);line-height:2}
+.status{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink2);margin:0 0 4px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none;opacity:.8}}
+.skel{margin:10px 0 0}
+.skel i{display:block;height:11px;border-radius:5px;background:linear-gradient(90deg,#f0eade,#f8f4ec,#f0eade);
+  background-size:200% 100%;animation:sh 1.5s linear infinite;margin:9px 0}
+.skel i:nth-child(1){width:92%}.skel i:nth-child(2){width:78%}.skel i:nth-child(3){width:86%}.skel i:nth-child(4){width:54%}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel i{animation:none}}
+.cancel{border:1px solid var(--line);background:transparent;color:var(--ink2);font:inherit;font-size:12.5px;
+  padding:5px 12px;border-radius:999px;cursor:pointer}
+
+.body{font-size:16.5px;line-height:1.78;color:#2a2521}
+.body h3{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--green);margin:22px 0 8px;font-weight:600}
+.body h3:first-child{margin-top:0}
+.body p{margin:0 0 12px}
+.body ul{margin:0 0 12px;padding-inline-start:20px}
+.body li{margin:0 0 8px}
+.body strong{font-weight:650;color:var(--ink)}
+.body.rtl{direction:rtl;text-align:right;font-family:var(--ar);font-size:17.5px;line-height:2.05}
+.body.rtl.ur{font-family:var(--ur);line-height:2.25}
+.cite{unicode-bidi:isolate;direction:ltr;font-size:.92em;color:var(--ink2);white-space:normal}
+.cite sup{font-size:.78em;color:var(--green);font-weight:600;margin-inline-start:1px}
+
+.sources{margin:20px 0 0;border-top:1px solid var(--line2);padding-top:14px}
+.sources h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin:0 0 10px;font-weight:600}
+.src{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line2)}
+.src:last-child{border-bottom:0}
+.num{flex:0 0 22px;height:22px;border-radius:6px;background:var(--paper);border:1px solid var(--line);
+  color:var(--ink2);font-size:11.5px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.src-main{flex:1;min-width:0}
+.src-title{font-family:var(--ar);direction:rtl;text-align:right;font-size:16.5px;line-height:1.7;color:var(--ink);margin:0}
+.src-meta{font-size:12.5px;color:var(--ink2);margin:3px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{background:var(--paper);border:1px solid var(--line2);border-radius:6px;padding:1px 7px;font-size:11.5px;color:var(--ink2);white-space:nowrap}
+.pg{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.src details{margin-top:6px}
+.src summary{font-size:12px;color:var(--ink3);cursor:pointer;list-style:none}
+.src summary::-webkit-details-marker{display:none}
+.src summary:hover{color:var(--green)}
+.passage{font-family:var(--ar);direction:rtl;text-align:right;font-size:15.5px;line-height:2;
+  color:#3d3730;background:var(--paper);border-radius:10px;padding:11px 12px;margin:8px 0 0;max-height:340px;overflow:auto}
+.passage.ur{font-family:var(--ur);line-height:2.2}
+
+.foot-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 0;border-top:1px solid var(--line2);padding-top:12px}
+.meta{font-size:12.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.ghost{border:1px solid var(--line);background:transparent;color:var(--ink2);font:inherit;font-size:12.5px;
+  padding:6px 13px;border-radius:999px;cursor:pointer;margin-left:auto}
+.ghost:hover{border-color:var(--green);color:var(--green)}
+.err{color:var(--warn);font-size:15px}
+.err p{margin:0 0 8px}
+.hint{color:var(--ink3);font-size:13.5px}
+
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);
+  display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+footer a{color:var(--ink2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:520px){
+  .wrap{padding:0 14px 56px}
+  .composer{padding:14px}
+  .ask{width:100%;margin-left:0;order:9}
+  .bar{gap:8px}
+  .chips{margin-top:12px}
+  .answer{padding:16px 14px}
+}
+/* live thinking */
+.think{border:1px solid var(--line2);background:#fbf8f1;border-radius:12px;padding:11px 13px 12px;margin:0 0 14px}
+.think-head{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink2)}
+.think-head .tlbl{font-weight:600;letter-spacing:.03em;text-transform:uppercase;font-size:11.5px;color:var(--green)}
+.think-head .tel{color:var(--ink3);font-variant-numeric:tabular-nums;font-size:12.5px}
+.think-head .cancel{margin-left:auto}
+.steps{list-style:none;margin:10px 0 0;padding:0;font-size:13.2px}
+.steps li{display:flex;gap:9px;padding:3.5px 0;color:var(--ink2);line-height:1.5;animation:stepin .22s ease-out}
+@keyframes stepin{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.steps li{animation:none}}
+.steps li .ico{flex:0 0 13px;width:13px;height:13px;margin-top:4px;border-radius:50%;position:relative;box-sizing:border-box}
+.steps li[data-s="run"] .ico{border:1.5px solid var(--gold);border-top-color:transparent;animation:spin .75s linear infinite}
+.steps li[data-s="done"] .ico{background:var(--green)}
+.steps li[data-s="done"] .ico:after{content:"";position:absolute;left:3.8px;top:1.8px;width:3.6px;height:6.6px;
+  border:1.5px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.steps li[data-s="run"] .ico{animation:none;border-color:var(--gold)}}
+.steps .txt{flex:1;min-width:0}
+.steps .lb{color:var(--ink2)}
+.steps li[data-s="run"] .lb{color:var(--ink)}
+.steps .det{display:block;color:var(--ink3);font-size:12.1px;margin-top:1px;word-break:break-word}
+.steps .det.ar{direction:rtl;text-align:right;font-family:var(--ar);font-size:13.4px;line-height:1.9}
+.steps .ms{color:var(--ink3);font-size:11.4px;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:3px}
+.trace{margin:0 0 14px;border:1px solid var(--line2);background:#fbf8f1;border-radius:12px;padding:9px 12px}
+.trace summary{cursor:pointer;font-size:12.3px;color:var(--ink2);list-style:none;display:flex;align-items:center;gap:8px}
+.trace summary::-webkit-details-marker{display:none}
+.trace summary:before{content:"\25B8";font-size:9px;color:var(--ink3);transition:transform .15s}
+.trace[open] summary:before{content:"\25BE"}
+.trace .steps{margin-top:9px;padding-top:4px;border-top:1px solid var(--line2)}
+.trace .dot{animation:none;opacity:.75}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2f6b57"/><path d="M9 8h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H9z" fill="#f7f3ec"/><path d="M23 8h-6a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h6z" fill="#e8dcc8"/></svg>
+      The library
+    </div>
+    <a class="home" href="https://theabubakar.com">theabubakar.com</a>
+  </header>
+  <div class="rule"></div>
+
+  <main>
+    <h1><span class="ar">اسأل المكتبة</span>Ask the library</h1>
+    <p class="lede">A shelf of printed fiqh, hadith and tafsir. Ask in English, Arabic or Urdu. Every answer is taken from these books, with the volume and page named so you can check it.</p>
+    <div class="stats" id="stats">Four schools of fiqh · every answer cited to volume and page</div>
+
+    <form class="card composer" id="form" autocomplete="off">
+      <label class="sr" for="q">Your question</label>
+      <textarea id="q" rows="3" placeholder="Type your question…" enterkeyhint="send"></textarea>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Language of your question">
+          <button type="button" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang="ar" class="ar" aria-pressed="false">العربية</button>
+          <button type="button" data-lang="ur" class="ur" aria-pressed="false">اردو</button>
+        </div>
+        <button class="ask" id="go" type="submit">Ask</button>
+      </div>
+      <details class="adv">
+        <summary>Limit to one shelf</summary>
+        <select id="cat" aria-label="Shelf">
+          <option value="">All shelves</option>
+        </select>
+      </details>
+      <div class="chips" id="chips"></div>
+    </form>
+
+    <div class="note">
+      <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M8 7.2v4M8 4.7v.6" stroke-linecap="round"/></svg>
+      <span>Answers come only from the books in this library, and they can still be wrong or incomplete. Check the volume and page before you rely on it, and ask a scholar for a ruling you will act on.</span>
+    </div>
+
+    <section class="card answer" id="answer" hidden aria-live="polite">
+      <p class="qline">You asked</p>
+      <p class="qtext" id="qtext"></p>
+      <div id="thinkwrap"></div>
+      <div id="body"></div>
+      <div class="sources" id="sources" hidden>
+        <h2>Sources</h2>
+        <div id="srclist"></div>
+      </div>
+      <div class="foot-row">
+        <span class="meta" id="meta"></span>
+        <button class="ghost" id="copy" type="button">Copy answer</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>A private library, not a fatwa service.</span>
+    <span>No accounts. No tracking scripts.</span>
+    <a href="https://t.me/Mustanadbot">Also on Telegram</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var q = $('q'), form = $('form'), go = $('go'), cat = $('cat'), chips = $('chips');
+  var answerEl = $('answer'), qtext = $('qtext'), body = $('body'), sourcesEl = $('sources'),
+      srclist = $('srclist'), metaEl = $('meta'), copyBtn = $('copy'), stats = $('stats');
+  var LANG = 'en', busy = false, ctrl = null, last = null, timer = null, t0 = 0;
+
+  var EXAMPLES = {
+    en: ['Is it permissible to combine two prayers when travelling?',
+         'What are the conditions for a valid marriage contract?',
+         'How is zakat on gold calculated?'],
+    ar: ['ما حكم المسح على الخفين في الوضوء؟',
+         'ما شروط صحة عقد النكاح؟',
+         'كيف تُحسب زكاة الذهب؟'],
+    ur: ['کیا سفر میں نماز قصر کرنا ضروری ہے؟',
+         'نکاح کے صحیح ہونے کی کیا شرطیں ہیں؟',
+         'سونے کی زکوٰۃ کیسے حساب ہوتی ہے؟']
+  };
+  var PLACE = {
+    en: 'Type your question…',
+    ar: 'اكتب سؤالك…',
+    ur: 'اپنا سوال لکھیں…'
+  };
+  var RTL = /[\u0600-\u06FF]/;
+  var URDU = /[\u0679\u0688\u0691\u06ba\u06d2\u06be\u06c3\u06c2]/;
+
+  function isRtl(s){ return RTL.test(s || ''); }
+  function isUrdu(s){ return URDU.test(s || ''); }
+
+  function setLang(l){
+    LANG = l;
+    [].forEach.call(document.querySelectorAll('.seg button'), function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.lang === l));
+    });
+    q.classList.toggle('rtl', l !== 'en');
+    q.classList.toggle('ur', l === 'ur');
+    q.dir = l === 'en' ? 'auto' : 'rtl';
+    q.placeholder = PLACE[l];
+    chips.innerHTML = '';
+    EXAMPLES[l].forEach(function(t){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = t;
+      if (l === 'ar') b.className = 'ar';
+      if (l === 'ur') b.className = 'ur';
+      b.addEventListener('click', function(){ q.value = t; q.focus(); });
+      chips.appendChild(b);
+    });
+  }
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function norm(s){
+    return String(s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+      .replace(/[^\u0600-\u06FFA-Za-z0-9]+/g,' ').trim().toLowerCase();
+  }
+
+  // A citation looks like: (Shafi'i, المهذب في فقه الإمام الشافعي - الشيرازي, vol 1, p. 44)
+  var CITE = /\(([^()]{3,160}?vol\.?\s*\d+[^()]*?p\.?\s*\d+[^()]*)\)/gi;
+
+  function renderInline(text, hits){
+    var out = esc(text);
+    out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    out = out.replace(CITE, function(m, inner){
+      var idx = -1;
+      for (var i = 0; i < hits.length; i++){
+        var t = norm(hits[i].title);
+        if (t.length > 6 && norm(inner).indexOf(t) !== -1){ idx = i; break; }
+      }
+      var mark = idx >= 0 ? '<sup>' + (idx + 1) + '</sup>' : '';
+      return '<span class="cite" dir="ltr">' + m + mark + '</span>';
+    });
+    return out;
+  }
+
+  function renderAnswer(d){
+    var hits = d.hits || [];
+    var text = d.answer || '';
+    var blocks = text.split(/\n{2,}/);
+    var html = '';
+    var LABEL = /^(short answer|what to do|evidence|other schools|ruling|note|detail|details|conditions|summary)$/i;
+    var BULLET = /^\s*[-*•]\s+/;
+    blocks.forEach(function(block){
+      var lines = block.split('\n').map(function(l){ return l.trim(); }).filter(function(l){ return l; });
+      if (!lines.length) return;
+      if (/^###\s+/.test(lines[0])){
+        html += '<h3>' + esc(lines[0].replace(/^###\s+/, '')) + '</h3>';
+        lines.shift();
+        if (!lines.length) return;
+      } else if (lines.length > 1 && (LABEL.test(lines[0]) || (lines[0].length < 34 && !/[.!؟۔:]$/.test(lines[0]) && BULLET.test(lines[1])))){
+        html += '<h3>' + esc(lines[0]) + '</h3>';
+        lines.shift();
+      }
+      if (lines.every(function(l){ return BULLET.test(l); })){
+        html += '<ul>';
+        lines.forEach(function(l){ html += '<li>' + renderInline(l.replace(BULLET, ''), hits) + '</li>'; });
+        html += '</ul>';
+        return;
+      }
+      html += '<p>' + renderInline(lines.join('\n'), hits).replace(/\n/g, '<br>') + '</p>';
+    });
+    var bare = text.replace(CITE, '');
+    var arN = (bare.match(/[\u0600-\u06FF]/g) || []).length;
+    var latN = (bare.match(/[A-Za-z]/g) || []).length;
+    var rtl = arN > 40 && arN > latN * 1.4;
+    body.className = 'body' + (rtl ? ' rtl' : '') + (isUrdu(text) ? ' ur' : '');
+    body.innerHTML = html;
+  }
+
+  function renderSources(hits){
+    if (!hits.length){ sourcesEl.hidden = true; return; }
+    sourcesEl.hidden = false;
+    srclist.innerHTML = '';
+    hits.forEach(function(h, i){
+      var vol = h.vol_start, p1 = h.page_start, p2 = h.page_end;
+      var page = (p2 && p2 !== p1) ? (p1 + '–' + p2) : p1;
+      var row = document.createElement('div');
+      row.className = 'src';
+      row.id = 'src-' + (i + 1);
+      var passage = (h.text || '').slice(0, 900);
+      row.innerHTML =
+        '<div class="num">' + (i + 1) + '</div>' +
+        '<div class="src-main">' +
+          '<p class="src-title">' + esc(h.title || '') + '</p>' +
+          '<p class="src-meta">' +
+            '<span>' + esc(h.author || '') + '</span>' +
+            '<span class="tag">Vol. <span class="pg">' + esc(vol) + '</span></span>' +
+            '<span class="tag">p. <span class="pg">' + esc(page) + '</span></span>' +
+            '<span class="tag">' + esc(String(h.school || h.category || '').replace(/\s*-\s*no madhhab\s*$/i, '')) + '</span>' +
+          '</p>' +
+          (passage ? '<details><summary>Passage</summary><div class="passage' + (isUrdu(passage) ? ' ur' : '') + '">' + esc(passage) + (h.text.length > 900 ? '…' : '') + '</div></details>' : '') +
+        '</div>';
+      srclist.appendChild(row);
+    });
+  }
+
+  function setStatus(text, showSkel){
+    body.className = 'body';
+    body.innerHTML = '<p class="status"><span class="dot"></span><span id="stxt">' + esc(text) + '</span> ' +
+      '<span class="meta" id="el"></span> <button class="cancel" type="button" id="cx">Cancel</button></p>' +
+      (showSkel ? '<div class="skel"><i></i><i></i><i></i><i></i></div>' : '');
+    var cx = $('cx');
+    if (cx) cx.addEventListener('click', function(){ if (ctrl) ctrl.abort(); });
+  }
+
+  function tick(){
+    var s = (Date.now() - t0) / 1000;
+    var el = $('el');
+    if (el) el.textContent = s < 1 ? '' : s.toFixed(0) + 's';
+    var tel = $('tel');
+    if (tel) tel.textContent = s < 1 ? '' : s.toFixed(1) + 's';
+    if ($('stxt')){
+      if (s > 6 && s < 20) setStage('reading the shelf…');
+      else if (s >= 20) setStage('writing the answer…');
+    }
+  }
+
+  // ---- live thinking panel: the engine reports each real step as it happens ----
+  var thinkWrap = $('thinkwrap');
+  var SHELF_LABEL = {};
+
+  // Step text names shelves; the engine sends the Arabic shelf name, the page knows the English label.
+  function shelfLabels(detail){
+    var parts = String(detail).split(' - ');
+    var names = parts[0].split(', ').map(function(n){
+      var l = SHELF_LABEL[n];
+      if (!l) return n;
+      return l.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+fiqh$/i, '');
+    });
+    return names.join(', ') + (parts.length > 1 ? ' - ' + parts.slice(1).join(' - ') : '');
+  }
+
+  function thinkStart(){
+    thinkWrap.innerHTML = '<div class="think" id="think">' +
+      '<div class="think-head"><span class="dot"></span><span class="tlbl">Thinking</span>' +
+      '<span class="tel" id="tel"></span>' +
+      '<button class="cancel" type="button" id="tcx">Cancel</button></div>' +
+      '<ol class="steps" id="steps"></ol></div>';
+    var cx = $('tcx');
+    if (cx) cx.addEventListener('click', function(){ if (ctrl) ctrl.abort(); });
+    var list = $('steps');
+    var li = document.createElement('li');
+    li.setAttribute('data-id', 'send');
+    li.setAttribute('data-s', 'run');
+    li.innerHTML = '<span class="ico"></span><span class="txt"><span class="lb">Sending your question</span><span class="det"></span></span><span class="ms"></span>';
+    list.appendChild(li);
+  }
+
+  function markSent(){
+    var list = $('steps');
+    if (!list) return;
+    var sending = list.querySelector('li[data-id="send"][data-s="run"]');
+    if (!sending) return;
+    var ms0 = Date.now() - t0;
+    sending.setAttribute('data-s', 'done');
+    sending.querySelector('.lb').textContent = 'Sent your question';
+    sending.querySelector('.ms').textContent = ms0 < 1000 ? (ms0 / 1000).toFixed(2) + 's' : Math.round(ms0 / 1000) + 's';
+  }
+
+  function thinkStep(ev){
+    var list = $('steps');
+    if (!list || !ev || !ev.id) return;
+    var li = list.querySelector('li[data-id="' + ev.id + '"]');
+    if (!li){
+      li = document.createElement('li');
+      li.setAttribute('data-id', ev.id);
+      li.innerHTML = '<span class="ico"></span><span class="txt"><span class="lb"></span><span class="det"></span></span><span class="ms"></span>';
+      list.appendChild(li);
+    }
+    markSent();
+    var done = ev.state === 'done';
+    li.setAttribute('data-s', done ? 'done' : 'run');
+    if (ev.label) li.querySelector('.lb').textContent = ev.label;
+    if (ev.detail){
+      var det = li.querySelector('.det');
+      det.textContent = ev.id === 'group' ? shelfLabels(ev.detail) : ev.detail;
+      det.className = 'det' + (isRtl(ev.detail) && !/[A-Za-z]{3}/.test(ev.detail) ? ' ar' : '');
+    }
+    if (done && ev.ms != null){
+      li.querySelector('.ms').textContent = ev.ms < 1000 ? (ev.ms / 1000).toFixed(2) + 's' : Math.round(ev.ms / 1000) + 's';
+    }
+  }
+
+  function thinkFinish(secs){
+    var panel = $('think');
+    if (!panel) return;
+    var steps = panel.querySelector('.steps');
+    var n = steps ? steps.querySelectorAll('li').length : 0;
+    if (!n){ thinkWrap.innerHTML = ''; return; }
+    var d = document.createElement('details');
+    d.className = 'trace';
+    var sum = document.createElement('summary');
+    sum.innerHTML = '<span class="dot"></span>Thought for ' + secs + 's · ' + n + (n === 1 ? ' step' : ' steps');
+    d.appendChild(sum);
+    d.appendChild(steps);
+    thinkWrap.innerHTML = '';
+    thinkWrap.appendChild(d);
+  }
+  function setStage(t){
+    var st = $('stxt');
+    if (st && st.dataset.s !== t){ st.dataset.s = t; st.textContent = t; }
+  }
+
+  function showError(msg, detail){
+    clearInterval(timer);
+    body.className = 'body';
+    body.innerHTML = '<div class="err"><p>' + esc(msg) + '</p>' +
+      (detail ? '<p class="hint">' + esc(detail) + '</p>' : '') + '</div>';
+    sourcesEl.hidden = true;
+    metaEl.textContent = '';
+  }
+
+  // Ask through /api/ask-stream and render each step event as it lands.
+  // Anything that goes wrong before the first step marks the error __noStream,
+  // so the caller can fall back to the plain whole-answer endpoint.
+  // Ask through /api/ask_async and poll /api/job, so no single request has to
+  // outlive the 60s function limit. Each real step event still drives the panel,
+  // and anything that goes wrong before the first step marks the error __noStream,
+  // so the caller can fall back to the plain whole-answer endpoint.
+  async function askStream(text, onStep){
+    var payload = { q: text };
+    if (cat.value) payload.categories = [cat.value];
+    ctrl = new AbortController();
+    var stop = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 150000);
+    var started = false;
+    var r, job;
+    try {
+      r = await fetch('/api/ask_async', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal
+      });
+    } catch (e) { clearTimeout(stop); throw e; }
+
+    if (!r.ok){
+      clearTimeout(stop);
+      var err = new Error('no job');
+      err.__status = r.status; err.__noStream = true;
+      throw err;
+    }
+    try { job = (await r.json()).job; } catch (e2) { job = null; }
+    if (!job){
+      clearTimeout(stop);
+      var e5 = new Error('no job id');
+      e5.__noStream = true; throw e5;
+    }
+    markSent();
+
+    var since = 0, result = null, lastEvent = Date.now(), stalled = false;
+    try {
+      while (true){
+        if (Date.now() - lastEvent > 90000){ stalled = true; throw new Error('quiet'); }
+        await new Promise(function(ok){ setTimeout(ok, 1200); });
+        var s = await fetch('/api/job?id=' + encodeURIComponent(job) + '&since=' + since, { signal: ctrl.signal });
+        if (!s.ok){
+          var e6 = new Error('job lookup failed');
+          e6.__status = s.status; e6.__noStream = !started; throw e6;
+        }
+        var d = await s.json();
+        lastEvent = Date.now();
+        var evs = (d && d.events) || [];
+        for (var i = 0; i < evs.length; i++){
+          var ev = evs[i].event, obj = evs[i].data;
+          if (ev === 'stage'){ started = true; onStep(); thinkStep(obj); }
+          else if (ev === 'result'){ result = obj; }
+          else if (ev === 'error'){
+            var ee = new Error((obj && obj.message) || 'the engine stopped');
+            ee.__noStream = !started; throw ee;
+          }
+        }
+        if (d && typeof d.next === 'number') since = d.next;
+        if (d && d.state === 'done'){
+          if (!result) result = d.result || null;
+          if (!result){
+            var e3 = new Error('the job ended without an answer');
+            e3.__noStream = !started; throw e3;
+          }
+          return result;
+        }
+        if (d && d.error){
+          var e7 = new Error(String(d.error));
+          e7.__noStream = !started; throw e7;
+        }
+      }
+    } catch (se){
+      if (stalled){
+        var e4 = new Error('the job went quiet');
+        e4.__noStream = !started; throw e4;
+      }
+      throw se;
+    } finally { clearTimeout(stop); }
+  }
+
+  function send(text, fast){
+    var payload = { q: text };
+    if (cat.value) payload.categories = [cat.value];
+    if (fast) payload.fast = true;
+    ctrl = new AbortController();
+    var stop = setTimeout(function(){ if (ctrl) ctrl.abort(); }, fast ? 30000 : 80000);
+    return fetch('/api/ask', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(d){
+        if (!r.ok) { d.__status = r.status; throw d; }
+        return d;
+      });
+    }).then(function(d){ clearTimeout(stop); return d; }, function(e){ clearTimeout(stop); throw e; });
+  }
+
+  function finish(d, secs){
+    last = d;
+    thinkFinish(secs);
+    if (d.answer){
+      renderAnswer(d);
+    } else if (d.answer_error){
+      showError('The answering model is unavailable right now.', d.answer_error);
+    } else {
+      showError('No answer was written.', 'The passages found are listed below.');
+    }
+    if (d.hits) renderSources(d.hits);
+    var bits = ['answered in ' + secs + 's'];
+    if (d.hits) bits.push(d.hits.length + (d.hits.length === 1 ? ' passage' : ' passages'));
+    bits.push((d.categories && d.categories.length) ? d.categories.join(', ') : 'all shelves');
+    if (d.cached) bits.push('from cache');
+    metaEl.textContent = bits.join(' · ');
+    busy = false; go.disabled = false; go.textContent = 'Ask';
+  }
+
+  function fail(e){
+    thinkFinish(((Date.now() - t0) / 1000).toFixed(1));
+    busy = false; go.disabled = false; go.textContent = 'Ask';
+    if (e && e.name === 'AbortError') return showError('Cancelled.');
+    if (e && e.__status) {
+      if (e.__status === 429) return showError('Too many questions at once.', 'Wait a few seconds and ask again.');
+      if (e.__status === 504) return showError('The shelf is busy and did not finish in time.', 'Ask again in a moment, or ask something narrower.');
+      if (e.__status === 400) return showError('That question could not be sent.', e.error === 'too_long' ? 'Keep it under 500 characters.' : '');
+      return showError('The library could not answer that.', e.message || ('HTTP ' + e.__status));
+    }
+    showError('Could not reach the library.', 'Check your connection and try again.');
+  }
+
+  async function ask(){
+    if (busy) return;
+    var text = q.value.trim();
+    if (!text) { q.focus(); return; }
+    if (text.length > 500) { q.value = text.slice(0, 500); text = q.value; }
+
+    busy = true;
+    go.disabled = true;
+    go.textContent = 'Asking…';
+    answerEl.hidden = false;
+    qtext.textContent = text;
+    qtext.className = 'qtext' + (isRtl(text) ? ' rtl' : '') + (isUrdu(text) ? ' ur' : '');
+    qtext.dir = isRtl(text) ? 'rtl' : 'ltr';
+    sourcesEl.hidden = true;
+    metaEl.textContent = '';
+    body.className = 'body'; body.innerHTML = '';
+    thinkStart();
+    t0 = Date.now();
+    timer = setInterval(tick, 500);
+
+    if (history.replaceState) {
+      try { history.replaceState(null, '', '?q=' + encodeURIComponent(text)); } catch(e){}
+    }
+    answerEl.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+
+    var retried = false, gotStep = false;
+    try {
+      var d;
+      try {
+        d = await askStream(text, function(){ gotStep = true; });
+      } catch (se) {
+        if (se && se.name === 'AbortError') throw se;
+        if (!se || !se.__noStream) throw se;
+        // No live view (older engine, or a proxy that swallowed the stream):
+        // ask the plain way, keeping any steps that did arrive.
+        if (!gotStep){ thinkWrap.innerHTML = ''; setStatus('searching the shelf…', true); }
+        d = await send(text, false);
+      }
+      clearInterval(timer);
+      finish(d, ((Date.now() - t0) / 1000).toFixed(1));
+    } catch (e) {
+      if (e && e.__status === 504 && !retried){
+        // The engine keeps working after a dropped connection and caches what it wrote,
+        // so one quick second attempt usually lands the finished answer.
+        retried = true;
+        setStatus('the shelf is busy — trying once more…', true);
+        try {
+          var d2 = await send(text, true);
+          clearInterval(timer);
+          return finish(d2, ((Date.now() - t0) / 1000).toFixed(1));
+        } catch (e2) { e = e2; }
+      }
+      clearInterval(timer);
+      fail(e);
+    }
+  }
+
+  form.addEventListener('submit', function(e){ e.preventDefault(); ask(); });
+  q.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); ask(); }
+  });
+  [].forEach.call(document.querySelectorAll('.seg button'), function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.lang); q.focus(); });
+  });
+  copyBtn.addEventListener('click', function(){
+    if (!last) return;
+    var out = 'Q: ' + last.question + '\n\n' + (last.answer || '');
+    if (last.hits && last.hits.length){
+      out += '\n\nSources';
+      last.hits.forEach(function(h, i){
+        out += '\n[' + (i+1) + '] ' + h.title + ' — ' + (h.author || '') + ' — vol ' + h.vol_start +
+          ', p. ' + h.page_start + (h.page_end && h.page_end !== h.page_start ? '–' + h.page_end : '');
+      });
+    }
+    out += '\n\nlibrary.theabubakar.com';
+    var done = function(){ copyBtn.textContent = 'Copied'; setTimeout(function(){ copyBtn.textContent = 'Copy answer'; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(out).then(done, function(){ copyBtn.textContent = 'Copy failed'; });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = out; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  setLang('en');
+
+  function loadMeta(tries){
+    return fetch('/api/meta').then(function(r){ return r.json(); }).catch(function(){
+      if (tries > 0) return new Promise(function(res){ setTimeout(res, 2500); }).then(function(){ return loadMeta(tries - 1); });
+      throw new Error('meta');
+    });
+  }
+
+  loadMeta(1).then(function(m){
+    if (m.books && m.passages){
+      stats.textContent = m.books + ' books · ' + m.passages.toLocaleString() + ' passages · four schools of fiqh';
+    }
+    if (m.shelves && m.shelves.length){
+      m.shelves.forEach(function(s){
+        SHELF_LABEL[s.name] = s.label;
+        var o = document.createElement('option');
+        o.value = s.name;
+        o.textContent = s.label + ' (' + s.count.toLocaleString() + ')';
+        cat.appendChild(o);
+      });
+    }
+  }).catch(function(){});
+
+  var pre = new URLSearchParams(location.search).get('q');
+  if (pre) { q.value = pre.slice(0, 500); if (isRtl(pre)) setLang(isUrdu(pre) ? 'ur' : 'ar'); q.focus(); }
+})();
+</script>
+</body>
+</html>
