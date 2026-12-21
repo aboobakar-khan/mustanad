@@ -74,3 +74,10 @@ python3 merge_stream2.py <id>
 python3 mkf16.py && curl -X POST .../reload && dd if=vectors_f16.npy of=/dev/null bs=1M
 python3 perbook.py                                                # must print PERBOOK []
 ```
+
+## Taking over the corpus build
+
+[`HANDOFF-FOR-ANTIGRAVITY.md`](HANDOFF-FOR-ANTIGRAVITY.md) is the cold-start guide: current
+corpus state, the VM and web architecture, the exact book-to-index runbook with its verification
+steps, the traps that cost us time, what is actually slow with the numbers we measured, and what
+the person taking over needs from the owner.
